@@ -1,7 +1,7 @@
-package br.com.ifba.infrastructure;
+package br.com.ifba.psiconecta.infrastructure;
 
-import br.com.ifba.infrastructure.entity.PersistenceEntity;
-import br.com.ifba.infrastructure.exception.NegocioException;
+import br.com.ifba.psiconecta.infrastructure.entity.PersistenceEntity;
+import br.com.ifba.psiconecta.infrastructure.exception.NegocioException;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;

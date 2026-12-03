@@ -1,4 +1,4 @@
-package br.com.ifba.usuario.entity;
+package br.com.ifba.psiconecta.usuario.entity;
 
 public enum Genero {
     FEMININO,

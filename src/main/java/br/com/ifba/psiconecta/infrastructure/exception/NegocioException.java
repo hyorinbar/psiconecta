@@ -1,4 +1,4 @@
-package br.com.ifba.infrastructure.exception;
+package br.com.ifba.psiconecta.infrastructure.exception;
 
 public class NegocioException extends RuntimeException {
 

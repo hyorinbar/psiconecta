@@ -1,4 +1,4 @@
-package br.com.ifba.usuario.entity;
+package br.com.ifba.psiconecta.usuario.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
