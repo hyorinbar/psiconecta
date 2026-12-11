@@ -1,14 +1,11 @@
 package br.com.ifba.psiconecta.usuario.dao;
 
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Interface.java to edit this template
- */
+import br.com.ifba.psiconecta.usuario.entity.Paciente;
+import br.com.ifba.psiconecta.usuario.entity.Usuario;
 
-/**
- *
- * @author guest
- */
 public interface PacienteIDao {
-    
+
+    Paciente save(Paciente paciente);
+
+    Paciente findByUsuario(Usuario usuario);
 }
