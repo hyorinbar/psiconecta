@@ -35,7 +35,7 @@ public class TelaLogin extends javax.swing.JFrame {
         logintxt = new javax.swing.JTextField();
         logo = new javax.swing.JLabel();
         senhatxt = new javax.swing.JPasswordField();
-        jButton1 = new javax.swing.JButton();
+        entrarbtn = new javax.swing.JButton();
         jLabel4 = new javax.swing.JLabel();
         background = new javax.swing.JLabel();
 
@@ -65,11 +65,11 @@ public class TelaLogin extends javax.swing.JFrame {
         senhatxt.setFont(new java.awt.Font("Tholoth", 1, 14)); // NOI18N
         senhatxt.addActionListener(this::senhatxtActionPerformed);
 
-        jButton1.setBackground(new java.awt.Color(51, 192, 199));
-        jButton1.setFont(new java.awt.Font("Tholoth", 1, 14)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(255, 255, 255));
-        jButton1.setText("Entrar");
-        jButton1.addActionListener(this::jButton1ActionPerformed);
+        entrarbtn.setBackground(new java.awt.Color(51, 192, 199));
+        entrarbtn.setFont(new java.awt.Font("Tholoth", 1, 14)); // NOI18N
+        entrarbtn.setForeground(new java.awt.Color(255, 255, 255));
+        entrarbtn.setText("Entrar");
+        entrarbtn.addActionListener(this::entrarbtnActionPerformed);
 
         jLabel4.setFont(new java.awt.Font("Tholoth", 1, 14)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(255, 255, 255));
@@ -101,7 +101,7 @@ public class TelaLogin extends javax.swing.JFrame {
                             .addGroup(panelLayout.createSequentialGroup()
                                 .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                .addComponent(jButton1))
+                                .addComponent(entrarbtn))
                             .addComponent(logintxt))))
                 .addContainerGap(76, Short.MAX_VALUE))
         );
@@ -121,7 +121,7 @@ public class TelaLogin extends javax.swing.JFrame {
                 .addComponent(senhatxt, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jButton1)
+                    .addComponent(entrarbtn)
                     .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(59, Short.MAX_VALUE))
         );
@@ -143,9 +143,9 @@ public class TelaLogin extends javax.swing.JFrame {
         // TODO add your handling code here:
     }//GEN-LAST:event_senhatxtActionPerformed
 
-    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+    private void entrarbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_entrarbtnActionPerformed
         // TODO add your handling code here:
-    }//GEN-LAST:event_jButton1ActionPerformed
+    }//GEN-LAST:event_entrarbtnActionPerformed
 
     /**
      * @param args the command line arguments
@@ -174,7 +174,7 @@ public class TelaLogin extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel background;
-    private javax.swing.JButton jButton1;
+    private javax.swing.JButton entrarbtn;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
