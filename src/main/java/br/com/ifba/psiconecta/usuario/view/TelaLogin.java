@@ -199,7 +199,7 @@ public class TelaLogin extends javax.swing.JFrame {
     }
 
     private void abrirCadastro() {
-        contexto.getBean(TelaCadastro.class).setVisible(true);
+        contexto.getBean(TelaSelecaoPerfil.class).setVisible(true);
         dispose();
     }
     // Variables declaration - do not modify//GEN-BEGIN:variables

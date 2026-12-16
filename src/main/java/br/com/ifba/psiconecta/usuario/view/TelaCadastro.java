@@ -271,14 +271,7 @@ public class TelaCadastro extends javax.swing.JFrame {
             usuario.setLogin(logintxt.getText());
             usuario.setSenha(senha);
 
-            String[] opcoes = {"Paciente", "Psicólogo"};
-            int escolha = JOptionPane.showOptionDialog(this, "Deseja se cadastrar como:", "Tipo de perfil",
-                    JOptionPane.DEFAULT_OPTION, JOptionPane.QUESTION_MESSAGE, null, opcoes, opcoes[0]);
-            if (escolha < 0) {
-                return;
-            }
-
-            if (escolha == 1) {
+            if (cadastroDePsicologo) {
                 String crp = JOptionPane.showInputDialog(this, "Informe seu CRP (formato 00/00000):",
                         "CRP", JOptionPane.QUESTION_MESSAGE);
                 if (crp == null) {
@@ -297,7 +290,7 @@ public class TelaCadastro extends javax.swing.JFrame {
     }//GEN-LAST:event_cadastrarbtnActionPerformed
 
     private void voltarbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_voltarbtnActionPerformed
-        voltarParaLogin();
+        voltarParaSelecao();
     }//GEN-LAST:event_voltarbtnActionPerformed
     private LocalDate lerData() {
         String texto = dataNascimentotxt.getText().trim();
@@ -311,7 +304,7 @@ public class TelaCadastro extends javax.swing.JFrame {
         }
     }
 
-    private void voltarParaLogin() {
+    private void limparCampos() {
         nometxt.setText("");
         cpftxt.setText("");
         dataNascimentotxt.setText("");
@@ -320,8 +313,25 @@ public class TelaCadastro extends javax.swing.JFrame {
         senhatxt.setText("");
         confirmaSenhatxt.setText("");
         generobox.setSelectedIndex(0);
+    }
+
+    private void voltarParaLogin() {
+        limparCampos();
         contexto.getBean(TelaLogin.class).setVisible(true);
         dispose();
+    }
+
+    private void voltarParaSelecao() {
+        limparCampos();
+        contexto.getBean(TelaSelecaoPerfil.class).setVisible(true);
+        dispose();
+    }
+    
+    private boolean cadastroDePsicologo;
+
+    public void definirTipo(boolean psicologo) {
+        this.cadastroDePsicologo = psicologo;
+        setTitle(psicologo ? "Cadastro de Psicólogo" : "Cadastro de Paciente");
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
