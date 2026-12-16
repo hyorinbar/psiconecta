@@ -22,11 +22,11 @@ public class VinculoService implements VinculoIService {
 
     @Override
     public List<Psicologo> buscarPsicologos(String nome) {
-        String filtro = (nome == null) ? "" : nome.trim().toLowerCase();
-        return psicologoDao.findAll().stream()
-                .filter(p -> p.getUsuario().getNome().toLowerCase().contains(filtro))
-                .sorted(Comparator.comparing((Psicologo p) -> p.getUsuario().getNome().toLowerCase()))
-                .toList();
+        String termo = (nome == null) ? "" : nome.trim();
+        if (termo.length() < 2) {
+            throw new NegocioException("Digite pelo menos 2 letras do nome do psicólogo para pesquisar.");
+        }
+        return psicologoDao.findByUsuarioNomeContainingIgnoreCaseOrderByUsuarioNomeAsc(termo);
     }
 
     @Override

@@ -19,6 +19,7 @@ import org.junit.jupiter.api.Test;
 class PerfilServiceTest {
 
     private static class FakePacienteDao implements PacienteIDao {
+
         final List<Paciente> banco = new ArrayList<>();
 
         @Override
@@ -34,6 +35,7 @@ class PerfilServiceTest {
     }
 
     private static class FakePsicologoDao implements PsicologoIDao {
+
         final List<Psicologo> banco = new ArrayList<>();
 
         @Override
@@ -50,6 +52,11 @@ class PerfilServiceTest {
         @Override
         public boolean existsByCrp(String crp) {
             return banco.stream().anyMatch(p -> p.getCrp().equals(crp));
+        }
+
+        @Override
+        public List<Psicologo> findByUsuarioNomeContainingIgnoreCaseOrderByUsuarioNomeAsc(String nome) {
+            return new ArrayList<>();
         }
     }
 

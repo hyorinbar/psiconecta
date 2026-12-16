@@ -12,5 +12,5 @@ public interface PsicologoIDao {
 
     boolean existsByCrp(String crp);
     
-    List<Psicologo> findAll();
+    List<Psicologo> findByUsuarioNomeContainingIgnoreCaseOrderByUsuarioNomeAsc(String nome);
 }
