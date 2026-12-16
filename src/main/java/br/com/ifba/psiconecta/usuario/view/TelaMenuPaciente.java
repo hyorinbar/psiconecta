@@ -14,6 +14,8 @@ import java.awt.GridLayout;
 import java.awt.Image;
 import java.awt.RenderingHints;
 import java.awt.FlowLayout;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
 
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
@@ -188,12 +190,24 @@ import org.springframework.stereotype.Component;
 
             funcionalidades.add(criarCartao(
                     "Buscar psicólogos",
-                    "Encontre profissionais para você."
+                    "Encontre profissionais para você.",
+                    () -> {
+                        contexto.getBean(
+                                br.com.ifba.psiconecta.vinculo.view.TelaBuscarPsicologos.class
+                        ).setVisible(true);
+                        dispose();
+                    }
             ));
 
             funcionalidades.add(criarCartao(
                     "Meus vínculos",
-                    "Acompanhe seus profissionais."
+                    "Acompanhe seus profissionais.",
+                    () -> {
+                        contexto.getBean(
+                                br.com.ifba.psiconecta.vinculo.view.TelaMeusVinculosPaciente.class
+                        ).setVisible(true);
+                        dispose();
+                    }
             ));
 
             funcionalidades.add(criarCartao(
@@ -268,39 +282,68 @@ import org.springframework.stereotype.Component;
 
         // CARTÕES DAS FUNCIONALIDADES
         private JPanel criarCartao(String titulo, String descricao) {
+                return criarCartao(titulo, descricao, null);
+            }
 
-            RoundedPanel cartao = new RoundedPanel(18, FUNDO);
+            private JPanel criarCartao(
+                    String titulo,
+                    String descricao,
+                    Runnable acao) {
 
-            cartao.setLayout(new BoxLayout(cartao, BoxLayout.Y_AXIS));
+                RoundedPanel cartao = new RoundedPanel(18, FUNDO);
 
-            cartao.setBorder(
-                    BorderFactory.createEmptyBorder(15, 18, 15, 18)
-            );
+                cartao.setLayout(new BoxLayout(cartao, BoxLayout.Y_AXIS));
 
-            JLabel nome = new JLabel(titulo);
-            nome.setFont(FONTE_BOTAO);
-            nome.setForeground(AZUL);
+                cartao.setBorder(
+                        BorderFactory.createEmptyBorder(15, 18, 15, 18)
+                );
 
-            JLabel texto = new JLabel(
-                    "<html><body style='width:230px'>"
-                    + descricao + "</body></html>"
-            );
+                JLabel nome = new JLabel(titulo);
+                nome.setFont(FONTE_BOTAO);
+                nome.setForeground(AZUL);
 
-            texto.setFont(SUBTITULO);
-            texto.setForeground(CINZA);
+                JLabel texto = new JLabel(
+                        "<html><body style='width:230px'>"
+                        + descricao + "</body></html>"
+                );
 
-            JLabel status = new JLabel("Em breve");
-            status.setFont(new Font("SansSerif", Font.BOLD, 11));
-            status.setForeground(TURQUESA);
+                texto.setFont(SUBTITULO);
+                texto.setForeground(CINZA);
 
-            cartao.add(nome);
-            cartao.add(Box.createVerticalStrut(8));
-            cartao.add(texto);
-            cartao.add(Box.createVerticalGlue());
-            cartao.add(status);
+                JLabel status = new JLabel(
+                        acao == null ? "Em breve" : "Acessar"
+                );
 
-            return cartao;
-        }
+                status.setFont(new Font("SansSerif", Font.BOLD, 11));
+                status.setForeground(TURQUESA);
+
+                cartao.add(nome);
+                cartao.add(Box.createVerticalStrut(8));
+                cartao.add(texto);
+                cartao.add(Box.createVerticalGlue());
+                cartao.add(status);
+
+                if (acao != null) {
+
+                    cartao.setCursor(new java.awt.Cursor(
+                            java.awt.Cursor.HAND_CURSOR
+                    ));
+
+                    MouseAdapter clique = new MouseAdapter() {
+                        @Override
+                        public void mouseClicked(MouseEvent e) {
+                            acao.run();
+                        }
+                    };
+
+                    cartao.addMouseListener(clique);
+                    nome.addMouseListener(clique);
+                    texto.addMouseListener(clique);
+                    status.addMouseListener(clique);
+                }
+
+                return cartao;
+            }
 
         // BOTÃO PERSONALIZADO
         private JButton criarBotao(String texto) {
