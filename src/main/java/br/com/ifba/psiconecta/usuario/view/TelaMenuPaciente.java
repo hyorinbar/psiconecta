@@ -3,93 +3,471 @@ package br.com.ifba.psiconecta.usuario.view;
 import br.com.ifba.psiconecta.app.SessaoUsuario;
 import br.com.ifba.psiconecta.infrastructure.exception.NegocioException;
 import br.com.ifba.psiconecta.usuario.controller.PerfilIController;
+
 import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
 import java.awt.GridLayout;
+import java.awt.Image;
+import java.awt.RenderingHints;
+import java.awt.FlowLayout;
+
 import javax.swing.BorderFactory;
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.SwingConstants;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
 @ Component 
-@Lazy
+
+    @Lazy
     public class TelaMenuPaciente extends JFrame {
 
+        // CORES
+        private static final Color AZUL = new Color(38, 108, 159);
+        private static final Color TURQUESA = new Color(51, 192, 199);
+        private static final Color FUNDO = new Color(240, 250, 250);
+        private static final Color BRANCO = Color.WHITE;
+        private static final Color CINZA = new Color(100, 120, 130);
+
+        // FONTES
+        private static final Font TITULO = new Font("SansSerif", Font.BOLD, 25);
+        private static final Font SUBTITULO = new Font("SansSerif", Font.PLAIN, 14);
+        private static final Font FONTE_BOTAO = new Font("SansSerif", Font.BOLD, 14);
+
+        // DEPENDÊNCIAS
         private final SessaoUsuario sessao;
         private final PerfilIController perfilController;
         private final ApplicationContext contexto;
 
-        private final JLabel lblBoasVindas = new JLabel("", JLabel.CENTER);
-        private final JPanel painelBotoes = new JPanel(new GridLayout(0, 1, 8, 8));
-        private final JButton btnCriarPsicologo = new JButton("Criar perfil de psicólogo (CRP)");
-        private final JButton btnTrocar = new JButton("Trocar para perfil de psicólogo");
-        private final JButton btnSair = new JButton("Sair");
+        // COMPONENTES
+        private JLabel lblBoasVindas;
 
-        public TelaMenuPaciente(SessaoUsuario sessao, PerfilIController perfilController,
+        private JButton btnCriarPsicologo;
+        private JButton btnTrocar;
+        private JButton btnSair;
+
+        public TelaMenuPaciente(SessaoUsuario sessao,
+                PerfilIController perfilController,
                 ApplicationContext contexto) {
+
             super("PsiConecta - Paciente");
+
             this.sessao = sessao;
             this.perfilController = perfilController;
             this.contexto = contexto;
 
-            setDefaultCloseOperation(EXIT_ON_CLOSE);
-            setSize(460, 420);
-            setLocationRelativeTo(null);
+            montarTela();
 
-            btnCriarPsicologo.addActionListener(e -> criarPerfilPsicologo());
+            setDefaultCloseOperation(EXIT_ON_CLOSE);
+            setSize(1070, 629);
+            setMinimumSize(new Dimension(900, 580));
+            setLocationRelativeTo(null);
+        }
+
+        // MONTAGEM DA TELA
+        private void montarTela() {
+
+            PainelFundo raiz = new PainelFundo();
+            raiz.setLayout(new BorderLayout());
+
+            raiz.add(criarCabecalho(), BorderLayout.NORTH);
+            raiz.add(criarConteudo(), BorderLayout.CENTER);
+
+            setContentPane(raiz);
+        }
+
+        // CABEÇALHO
+        private JPanel criarCabecalho() {
+
+            JPanel cabecalho = new JPanel(new BorderLayout());
+            cabecalho.setOpaque(false);
+
+            cabecalho.setBorder(
+                    BorderFactory.createEmptyBorder(15, 35, 10, 35)
+            );
+
+            JPanel identidade = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+            identidade.setOpaque(false);
+
+            JLabel logo = new JLabel();
+
+            java.net.URL caminhoLogo
+                    = getClass().getResource("/images/logo1.png");
+
+            if (caminhoLogo != null) {
+                ImageIcon imagem = new ImageIcon(caminhoLogo);
+
+                Image redimensionada = imagem.getImage()
+                        .getScaledInstance(55, 55, Image.SCALE_SMOOTH);
+
+                logo.setIcon(new ImageIcon(redimensionada));
+            }
+
+            JPanel textos = new JPanel();
+            textos.setOpaque(false);
+            textos.setLayout(new BoxLayout(textos, BoxLayout.Y_AXIS));
+
+            JLabel nome = new JLabel("PsiConecta");
+            nome.setFont(TITULO);
+            nome.setForeground(BRANCO);
+
+            textos.add(nome);
+
+            identidade.add(logo);
+            identidade.add(textos);
+
+            cabecalho.add(identidade, BorderLayout.WEST);
+
+            return cabecalho;
+        }
+
+        // CONTEÚDO CENTRAL
+        private JPanel criarConteudo() {
+
+            JPanel central = new JPanel(new FlowLayout(
+                    FlowLayout.CENTER, 20, 5
+            ));
+
+            central.setOpaque(false);
+
+            RoundedPanel cartao = new RoundedPanel(25, BRANCO);
+
+            cartao.setLayout(new BoxLayout(cartao, BoxLayout.Y_AXIS));
+
+            cartao.setBorder(
+                    BorderFactory.createEmptyBorder(25, 35, 25, 35)
+            );
+
+            cartao.setPreferredSize(new Dimension(730, 490));
+
+            // SAUDAÇÃO
+            lblBoasVindas = new JLabel("", SwingConstants.CENTER);
+            lblBoasVindas.setFont(TITULO);
+            lblBoasVindas.setForeground(AZUL);
+            lblBoasVindas.setAlignmentX(CENTER_ALIGNMENT);
+
+            JLabel mensagem = new JLabel(
+                    "Que bom ter você por aqui! Cuide de você no seu tempo."
+            );
+
+            mensagem.setFont(SUBTITULO);
+            mensagem.setForeground(CINZA);
+            mensagem.setAlignmentX(CENTER_ALIGNMENT);
+
+            cartao.add(lblBoasVindas);
+            cartao.add(Box.createVerticalStrut(8));
+            cartao.add(mensagem);
+
+            cartao.add(Box.createVerticalStrut(25));
+
+            // TÍTULO DAS FUNCIONALIDADES
+            JLabel tituloFuncoes = new JLabel("O que você deseja fazer?");
+            tituloFuncoes.setFont(new Font("SansSerif", Font.BOLD, 17));
+            tituloFuncoes.setForeground(AZUL);
+            tituloFuncoes.setAlignmentX(CENTER_ALIGNMENT);
+
+            cartao.add(tituloFuncoes);
+            cartao.add(Box.createVerticalStrut(15));
+
+            // CARTÕES DAS FUNCIONALIDADES
+            JPanel funcionalidades = new JPanel(new GridLayout(2, 2, 15, 15));
+            funcionalidades.setOpaque(false);
+            funcionalidades.setMaximumSize(new Dimension(650, 205));
+
+            funcionalidades.add(criarCartao(
+                    "Buscar psicólogos",
+                    "Encontre profissionais para você."
+            ));
+
+            funcionalidades.add(criarCartao(
+                    "Meus vínculos",
+                    "Acompanhe seus profissionais."
+            ));
+
+            funcionalidades.add(criarCartao(
+                    "Registrar humor",
+                    "Registre como foi seu dia."
+            ));
+
+            funcionalidades.add(criarCartao(
+                    "Meus registros",
+                    "Consulte seu histórico privado."
+            ));
+
+            cartao.add(funcionalidades);
+
+            cartao.add(Box.createVerticalStrut(20));
+
+            // BOTÕES DE PERFIL
+            JPanel painelPerfil = new JPanel(new GridLayout(1, 1));
+            painelPerfil.setOpaque(false);
+            painelPerfil.setMaximumSize(new Dimension(650, 42));
+
+            btnCriarPsicologo = criarBotao(
+                    "Criar perfil de psicólogo (CRP)"
+            );
+
+            btnCriarPsicologo.addActionListener(
+                    e -> criarPerfilPsicologo()
+            );
+
+            btnTrocar = criarBotao(
+                    "Acessar perfil de psicólogo"
+            );
+
             btnTrocar.addActionListener(e -> {
                 contexto.getBean(TelaMenuPsicologo.class).setVisible(true);
                 dispose();
             });
+
+            painelPerfil.add(btnCriarPsicologo);
+            painelPerfil.add(btnTrocar);
+
+            cartao.add(painelPerfil);
+
+            cartao.add(Box.createVerticalStrut(10));
+
+            // BOTÃO SAIR
+            btnSair = new JButton("Sair da conta");
+
+            btnSair.setFont(SUBTITULO);
+            btnSair.setForeground(AZUL);
+            btnSair.setBackground(BRANCO);
+            btnSair.setBorderPainted(false);
+            btnSair.setFocusPainted(false);
+            btnSair.setContentAreaFilled(false);
+            btnSair.setAlignmentX(CENTER_ALIGNMENT);
+            btnSair.setCursor(new java.awt.Cursor(
+                    java.awt.Cursor.HAND_CURSOR
+            ));
+
             btnSair.addActionListener(e -> {
                 sessao.limpar();
                 contexto.getBean(TelaLogin.class).setVisible(true);
                 dispose();
             });
 
-            // as funcionalidades do paciente (vínculo, humor) entram aqui nos próximos passos
-            painelBotoes.add(btnCriarPsicologo);
-            painelBotoes.add(btnTrocar);
-            painelBotoes.add(btnSair);
+            cartao.add(btnSair);
 
-            JPanel raiz = new JPanel(new BorderLayout(10, 16));
-            raiz.setBorder(BorderFactory.createEmptyBorder(16, 24, 16, 24));
-            raiz.add(lblBoasVindas, BorderLayout.NORTH);
-            raiz.add(painelBotoes, BorderLayout.CENTER);
-            setContentPane(raiz);
+            central.add(cartao);
+
+            return central;
         }
 
+        // CARTÕES DAS FUNCIONALIDADES
+        private JPanel criarCartao(String titulo, String descricao) {
+
+            RoundedPanel cartao = new RoundedPanel(18, FUNDO);
+
+            cartao.setLayout(new BoxLayout(cartao, BoxLayout.Y_AXIS));
+
+            cartao.setBorder(
+                    BorderFactory.createEmptyBorder(15, 18, 15, 18)
+            );
+
+            JLabel nome = new JLabel(titulo);
+            nome.setFont(FONTE_BOTAO);
+            nome.setForeground(AZUL);
+
+            JLabel texto = new JLabel(
+                    "<html><body style='width:230px'>"
+                    + descricao + "</body></html>"
+            );
+
+            texto.setFont(SUBTITULO);
+            texto.setForeground(CINZA);
+
+            JLabel status = new JLabel("Em breve");
+            status.setFont(new Font("SansSerif", Font.BOLD, 11));
+            status.setForeground(TURQUESA);
+
+            cartao.add(nome);
+            cartao.add(Box.createVerticalStrut(8));
+            cartao.add(texto);
+            cartao.add(Box.createVerticalGlue());
+            cartao.add(status);
+
+            return cartao;
+        }
+
+        // BOTÃO PERSONALIZADO
+        private JButton criarBotao(String texto) {
+
+            JButton botao = new JButton(texto);
+
+            botao.setFont(FONTE_BOTAO);
+            botao.setForeground(BRANCO);
+            botao.setBackground(TURQUESA);
+
+            botao.setFocusPainted(false);
+            botao.setBorderPainted(false);
+            botao.setOpaque(true);
+
+            botao.setCursor(new java.awt.Cursor(
+                    java.awt.Cursor.HAND_CURSOR
+            ));
+
+            return botao;
+        }
+
+        // ATUALIZAÇÃO DA TELA
         @Override
         public void setVisible(boolean visivel) {
+
             if (visivel) {
                 atualizar();
             }
+
             super.setVisible(visivel);
         }
 
         private void atualizar() {
-            lblBoasVindas.setText("Olá, " + sessao.getUsuario().getNome() + " (Paciente)");
-            btnCriarPsicologo.setVisible(sessao.getPsicologo() == null);
-            btnTrocar.setVisible(sessao.getPsicologo() != null);
+
+            lblBoasVindas.setText(
+                    "Olá, " + sessao.getUsuario().getNome() + "!"
+            );
+
+            btnCriarPsicologo.setVisible(
+                    sessao.getPsicologo() == null
+            );
+
+            btnTrocar.setVisible(
+                    sessao.getPsicologo() != null
+            );
         }
 
+        // CRIAÇÃO DO PERFIL DE PSICÓLOGO
         private void criarPerfilPsicologo() {
+
             try {
-                String crp = JOptionPane.showInputDialog(this, "Informe seu CRP (formato 00/00000):",
-                        "Perfil de psicólogo", JOptionPane.QUESTION_MESSAGE);
+
+                String crp = JOptionPane.showInputDialog(
+                        this,
+                        "Informe seu CRP (formato 00/00000):",
+                        "Perfil de psicólogo",
+                        JOptionPane.QUESTION_MESSAGE
+                );
+
                 if (crp == null) {
                     return;
                 }
-                perfilController.adicionarPerfilPsicologo(sessao.getUsuario(), crp);
-                sessao.setPsicologo(perfilController.buscarPsicologo(sessao.getUsuario()));
-                JOptionPane.showMessageDialog(this, "Perfil de psicólogo criado!");
+
+                perfilController.adicionarPerfilPsicologo(
+                        sessao.getUsuario(), crp
+                );
+
+                sessao.setPsicologo(
+                        perfilController.buscarPsicologo(
+                                sessao.getUsuario()
+                        )
+                );
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Perfil de psicólogo criado!"
+                );
+
                 atualizar();
+
             } catch (NegocioException e) {
-                JOptionPane.showMessageDialog(this, e.getMessage(), "Atenção", JOptionPane.WARNING_MESSAGE);
+
+                JOptionPane.showMessageDialog(
+                        this,
+                        e.getMessage(),
+                        "Atenção",
+                        JOptionPane.WARNING_MESSAGE
+                );
+            }
+        }
+
+        // PAINEL COM CANTOS ARREDONDADOS
+        private static class RoundedPanel extends JPanel {
+
+            private final int raio;
+            private final Color cor;
+
+            public RoundedPanel(int raio, Color cor) {
+                this.raio = raio;
+                this.cor = cor;
+                setOpaque(false);
+            }
+
+            @Override
+            protected void paintComponent(Graphics g) {
+
+                Graphics2D g2 = (Graphics2D) g.create();
+
+                g2.setRenderingHint(
+                        RenderingHints.KEY_ANTIALIASING,
+                        RenderingHints.VALUE_ANTIALIAS_ON
+                );
+
+                g2.setColor(cor);
+
+                g2.fillRoundRect(
+                        0, 0,
+                        getWidth(), getHeight(),
+                        raio, raio
+                );
+
+                g2.dispose();
+
+                super.paintComponent(g);
+            }
+        }
+
+        // PAINEL DE FUNDO COM A IMAGEM BG
+        private class PainelFundo extends JPanel {
+
+            private final Image imagem;
+
+            public PainelFundo() {
+
+                java.net.URL caminho
+                        = getClass().getResource("/images/BG.png");
+
+                if (caminho != null) {
+                    imagem = new ImageIcon(caminho).getImage();
+                } else {
+                    imagem = null;
+                }
+            }
+
+            @Override
+            protected void paintComponent(Graphics g) {
+
+                super.paintComponent(g);
+
+                if (imagem != null) {
+
+                    g.drawImage(
+                            imagem,
+                            0, 0,
+                            getWidth(), getHeight(),
+                            this
+                    );
+
+                } else {
+
+                    g.setColor(FUNDO);
+                    g.fillRect(
+                            0, 0,
+                            getWidth(), getHeight()
+                    );
+                }
             }
         }
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
@@ -108,14 +486,14 @@ import org.springframework.stereotype.Component;
         panel.setLayout(panelLayout);
         panelLayout.setHorizontalGroup(
             panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 620, Short.MAX_VALUE)
+            .addGap(0, 790, Short.MAX_VALUE)
         );
         panelLayout.setVerticalGroup(
             panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGap(0, 450, Short.MAX_VALUE)
         );
 
-        getContentPane().add(panel, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 70, 620, 450));
+        getContentPane().add(panel, new org.netbeans.lib.awtextra.AbsoluteConstraints(140, 80, 790, 450));
 
         background.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/BG.png"))); // NOI18N
         getContentPane().add(background, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1070, 600));

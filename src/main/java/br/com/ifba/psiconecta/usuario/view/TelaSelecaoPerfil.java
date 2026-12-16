@@ -122,13 +122,18 @@ public class TelaSelecaoPerfil extends javax.swing.JFrame {
     }//GEN-LAST:event_psicologobtnActionPerformed
 
     private void voltarbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_voltarbtnActionPerformed
-        // TODO add your handling code here:
+        voltarParaLogin();
     }//GEN-LAST:event_voltarbtnActionPerformed
 
     private void abrirCadastro(boolean psicologo) {
         TelaCadastro tela = contexto.getBean(TelaCadastro.class);
         tela.definirTipo(psicologo);
         tela.setVisible(true);
+        dispose();
+    }
+    
+    private void voltarParaLogin() {
+        contexto.getBean(TelaLogin.class).setVisible(true);
         dispose();
     }
 
