@@ -30,9 +30,8 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
-@ Component 
-
-    @Lazy
+@Component 
+@Lazy
     public class TelaMenuPaciente extends JFrame {
 
         // CORES
