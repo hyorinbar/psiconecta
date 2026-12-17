@@ -1,13 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
+
 package br.com.ifba.psiconecta.registrohumor.entity;
 
-/**
- *
- * @author dudao
- */
-public class Humor {
-    
+public enum Humor {
+
+    MUITO_TRISTE,
+    TRISTE,
+    NEUTRO,
+    BEM,
+    MUITO_BEM
+
 }
+
