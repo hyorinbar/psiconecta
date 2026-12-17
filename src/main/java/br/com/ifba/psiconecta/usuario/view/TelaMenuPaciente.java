@@ -363,6 +363,31 @@ import org.springframework.stereotype.Component;
                 dispose();
             });
 
+            JButton btnConta = new JButton("Minha conta");
+
+            btnConta.setFont(SUBTITULO);
+            btnConta.setForeground(AZUL);
+            btnConta.setBorderPainted(false);
+            btnConta.setFocusPainted(false);
+            btnConta.setContentAreaFilled(false);
+            btnConta.setAlignmentX(CENTER_ALIGNMENT);
+
+            btnConta.setCursor(
+                    new java.awt.Cursor(
+                            java.awt.Cursor.HAND_CURSOR
+                    )
+            );
+
+            btnConta.addActionListener(e -> {
+
+                contexto.getBean(
+                        TelaMinhaConta.class
+                ).abrir(TelaMenuPaciente.class);
+
+                dispose();
+            });
+
+            cartao.add(btnConta);
             cartao.add(btnSair);
 
             central.add(cartao);

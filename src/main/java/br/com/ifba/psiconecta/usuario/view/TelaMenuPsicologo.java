@@ -280,8 +280,8 @@ public class TelaMenuPsicologo extends JFrame {
         grade.add(
                 criarCartao(
                         "Meu perfil",
-                        "Consulte suas informações profissionais.",
-                        this::mostrarMeuPerfil
+                        "Seus dados, senha e informações profissionais.",
+                        this::abrirMinhaConta
                 )
         );
 
@@ -500,6 +500,15 @@ public class TelaMenuPsicologo extends JFrame {
                 "Em desenvolvimento",
                 JOptionPane.INFORMATION_MESSAGE
         );
+    }
+
+    private void abrirMinhaConta() {
+
+        contexto.getBean(
+                TelaMinhaConta.class
+        ).abrir(TelaMenuPsicologo.class);
+
+        dispose();
     }
 
     private void mostrarMeuPerfil() {
