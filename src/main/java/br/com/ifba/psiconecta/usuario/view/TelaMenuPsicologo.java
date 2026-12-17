@@ -1,4 +1,3 @@
-
 package br.com.ifba.psiconecta.usuario.view;
 
 import br.com.ifba.psiconecta.app.SessaoUsuario;
@@ -15,8 +14,6 @@ import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.GridLayout;
 import java.awt.Image;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -28,7 +25,6 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
-import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 
 import org.springframework.context.ApplicationContext;
@@ -300,14 +296,7 @@ public class TelaMenuPsicologo extends JFrame {
             String descricao,
             Runnable acao) {
 
-        JPanel cartao = new JPanel();
-
-        cartao.setLayout(
-                new BoxLayout(
-                        cartao,
-                        BoxLayout.Y_AXIS
-                )
-        );
+        JPanel cartao = new JPanel(new BorderLayout(15, 5));
 
         cartao.setBackground(BRANCO);
 
@@ -317,16 +306,15 @@ public class TelaMenuPsicologo extends JFrame {
                                 new Color(210, 230, 240),
                                 1
                         ),
-                        new EmptyBorder(18, 20, 18, 20)
+                        new EmptyBorder(15, 18, 15, 18)
                 )
         );
 
-        cartao.setCursor(
-                new Cursor(Cursor.HAND_CURSOR)
-        );
+        JPanel painelTexto = new JPanel();
 
-        cartao.setToolTipText(
-                "Clique para abrir: " + titulo
+        painelTexto.setOpaque(false);
+        painelTexto.setLayout(
+                new BoxLayout(painelTexto, BoxLayout.Y_AXIS)
         );
 
         JLabel lblTitulo = new JLabel(titulo);
@@ -338,7 +326,7 @@ public class TelaMenuPsicologo extends JFrame {
         lblTitulo.setForeground(AZUL);
 
         JLabel lblDescricao = new JLabel(
-                "<html><div style='width:260px'>"
+                "<html><div style='width:190px'>"
                 + descricao
                 + "</div></html>"
         );
@@ -349,71 +337,33 @@ public class TelaMenuPsicologo extends JFrame {
 
         lblDescricao.setForeground(CINZA);
 
-        cartao.add(lblTitulo);
-        cartao.add(Box.createVerticalStrut(10));
-        cartao.add(lblDescricao);
+        painelTexto.add(lblTitulo);
+        painelTexto.add(Box.createVerticalStrut(8));
+        painelTexto.add(lblDescricao);
 
-        MouseAdapter eventoClique = new MouseAdapter() {
+        JButton btnAcessar = criarBotao(
+                "Acessar",
+                TURQUESA,
+                BRANCO
+        );
 
-            @Override
-            public void mouseClicked(MouseEvent e) {
+        btnAcessar.setPreferredSize(new Dimension(90, 15));
 
-                if (e.getButton() == MouseEvent.BUTTON1) {
-                    acao.run();
-                }
-            }
+        btnAcessar.setMinimumSize(new Dimension(90, 15));
 
-            @Override
-            public void mouseEntered(MouseEvent e) {
-                cartao.setBorder(
-                        BorderFactory.createCompoundBorder(
-                                BorderFactory.createLineBorder(
-                                        TURQUESA,
-                                        2
-                                ),
-                                new EmptyBorder(17, 19, 17, 19)
-                        )
-                );
-            }
+        btnAcessar.setMaximumSize(new Dimension(90, 15));
 
-            @Override
-            public void mouseExited(MouseEvent e) {
-                cartao.setBorder(
-                        BorderFactory.createCompoundBorder(
-                                BorderFactory.createLineBorder(
-                                        new Color(210, 230, 240),
-                                        1
-                                ),
-                                new EmptyBorder(18, 20, 18, 20)
-                        )
-                );
-            }
-        };
+        if (acao != null) {
+            btnAcessar.addActionListener(e -> acao.run());
+        } else {
+            btnAcessar.setText("Em breve");
+            btnAcessar.setEnabled(false);
+        }
 
-        // O evento é aplicado ao cartão e aos componentes internos.
-        adicionarEventoClique(cartao, eventoClique);
+        cartao.add(painelTexto, BorderLayout.CENTER);
+        cartao.add(btnAcessar, BorderLayout.EAST);
 
         return cartao;
-    }
-
-    private void adicionarEventoClique(
-            java.awt.Container container,
-            MouseAdapter evento) {
-
-        container.addMouseListener(evento);
-
-        for (java.awt.Component componente
-                : container.getComponents()) {
-
-            componente.addMouseListener(evento);
-
-            if (componente instanceof java.awt.Container) {
-                adicionarEventoClique(
-                        (java.awt.Container) componente,
-                        evento
-                );
-            }
-        }
     }
 
     private JPanel criarRodape() {
@@ -658,6 +608,22 @@ public class TelaMenuPsicologo extends JFrame {
     private void initComponents() {
 
         panel = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jPanel1 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel9 = new javax.swing.JLabel();
+        jPanel5 = new javax.swing.JPanel();
+        jLabel8 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
+        jPanel6 = new javax.swing.JPanel();
+        jLabel6 = new javax.swing.JLabel();
+        jLabel11 = new javax.swing.JLabel();
+        jPanel2 = new javax.swing.JPanel();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel12 = new javax.swing.JLabel();
         background = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
@@ -666,18 +632,189 @@ public class TelaMenuPsicologo extends JFrame {
 
         panel.setBackground(new java.awt.Color(0, 0, 0, 80));
 
+        jLabel1.setFont(new java.awt.Font("sansserif", 1, 24)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(38, 108, 159));
+        jLabel1.setText("Olá, Psicólogo!");
+
+        jLabel3.setFont(new java.awt.Font("sansserif", 1, 24)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(38, 108, 159));
+        jLabel3.setText("PsiConecta");
+
+        jLabel4.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(225, 243, 250));
+        jLabel4.setText("Área do Psicólogo");
+
+        jLabel5.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(225, 243, 250));
+        jLabel5.setText("Gerencie seus atendimentos e acompanhe seus pacientes.");
+
+        jPanel1.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        jLabel2.setFont(new java.awt.Font("sansserif", 1, 16)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(38, 108, 159));
+        jLabel2.setText("Meus Vinculos");
+
+        jLabel9.setForeground(new java.awt.Color(90, 110, 125));
+        jLabel9.setText("Visualize solicitações e pacientes vinculados.");
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel9)
+                    .addComponent(jLabel2))
+                .addContainerGap(73, Short.MAX_VALUE))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jLabel2)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel9)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+
+        jPanel5.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        jLabel8.setFont(new java.awt.Font("sansserif", 1, 16)); // NOI18N
+        jLabel8.setForeground(new java.awt.Color(38, 108, 159));
+        jLabel8.setText("Agenda");
+
+        jLabel10.setForeground(new java.awt.Color(90, 110, 125));
+        jLabel10.setText("Organize seus atendimentos.");
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(15, 15, 15)
+                .addGroup(jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel10)
+                    .addComponent(jLabel8))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel5Layout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(jLabel8)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel10)
+                .addContainerGap(42, Short.MAX_VALUE))
+        );
+
+        jPanel6.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        jLabel6.setFont(new java.awt.Font("sansserif", 1, 16)); // NOI18N
+        jLabel6.setForeground(new java.awt.Color(38, 108, 159));
+        jLabel6.setText("Evolução dos Pacientes");
+
+        jLabel11.setForeground(new java.awt.Color(90, 110, 125));
+        jLabel11.setText("Acompanhe os registros emocionais.");
+
+        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
+        jPanel6.setLayout(jPanel6Layout);
+        jPanel6Layout.setHorizontalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addGroup(jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel11)
+                    .addComponent(jLabel6))
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        jPanel6Layout.setVerticalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel6Layout.createSequentialGroup()
+                .addGap(14, 14, 14)
+                .addComponent(jLabel6)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel11)
+                .addContainerGap(40, Short.MAX_VALUE))
+        );
+
+        jPanel2.setBorder(javax.swing.BorderFactory.createEtchedBorder());
+
+        jLabel7.setFont(new java.awt.Font("sansserif", 1, 16)); // NOI18N
+        jLabel7.setForeground(new java.awt.Color(38, 108, 159));
+        jLabel7.setText("Meu Perfil");
+
+        jLabel12.setForeground(new java.awt.Color(90, 110, 125));
+        jLabel12.setText("Consulte suas informações profissionais.");
+
+        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
+        jPanel2.setLayout(jPanel2Layout);
+        jPanel2Layout.setHorizontalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(18, 18, 18)
+                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jLabel12)
+                    .addComponent(jLabel7))
+                .addContainerGap(100, Short.MAX_VALUE))
+        );
+        jPanel2Layout.setVerticalGroup(
+            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel2Layout.createSequentialGroup()
+                .addGap(17, 17, 17)
+                .addComponent(jLabel7)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel12)
+                .addContainerGap(39, Short.MAX_VALUE))
+        );
+
         javax.swing.GroupLayout panelLayout = new javax.swing.GroupLayout(panel);
         panel.setLayout(panelLayout);
         panelLayout.setHorizontalGroup(
             panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 620, Short.MAX_VALUE)
+            .addGroup(panelLayout.createSequentialGroup()
+                .addGap(51, 51, 51)
+                .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(panelLayout.createSequentialGroup()
+                        .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel1)
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel4)
+                            .addComponent(jLabel5))
+                        .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(panelLayout.createSequentialGroup()
+                        .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jPanel6, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 40, Short.MAX_VALUE)
+                        .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                            .addComponent(jPanel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                        .addContainerGap(52, Short.MAX_VALUE))))
         );
         panelLayout.setVerticalGroup(
             panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 450, Short.MAX_VALUE)
+            .addGroup(panelLayout.createSequentialGroup()
+                .addGap(32, 32, 32)
+                .addComponent(jLabel3)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel4)
+                .addGap(18, 18, 18)
+                .addComponent(jLabel1)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jLabel5)
+                .addGap(18, 18, 18)
+                .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                    .addComponent(jPanel5, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addGap(47, 47, 47)
+                .addGroup(panelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jPanel6, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addContainerGap(20, Short.MAX_VALUE))
         );
 
-        getContentPane().add(panel, new org.netbeans.lib.awtextra.AbsoluteConstraints(230, 70, 620, 450));
+        getContentPane().add(panel, new org.netbeans.lib.awtextra.AbsoluteConstraints(120, 70, 860, 470));
 
         background.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/BG.png"))); // NOI18N
         getContentPane().add(background, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1070, 600));
@@ -689,6 +826,22 @@ public class TelaMenuPsicologo extends JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel background;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel panel;
     // End of variables declaration//GEN-END:variables
 }
