@@ -13,6 +13,10 @@ public interface RegistroHumorIDao {
 
     Optional<RegistroHumor> findById(Long id);
 
+    void deleteById(Long id);
+
+    void deleteByPaciente(Paciente paciente);
+
     List<RegistroHumor> findByPacienteOrderByDataRegistroDesc(
             Paciente paciente
     );
