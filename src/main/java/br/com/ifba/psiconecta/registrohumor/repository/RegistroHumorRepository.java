@@ -6,4 +6,4 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface RegistroHumorRepository
         extends JpaRepository<RegistroHumor, Long>, RegistroHumorIDao {
-}
+} 
