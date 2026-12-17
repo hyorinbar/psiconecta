@@ -105,7 +105,7 @@ public class TelaRegistroHumor extends javax.swing.JFrame {
         jLabel1.setText("Como foi seu dia?");
 
         jLabel4.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
-        jLabel4.setForeground(new java.awt.Color(173, 219, 236));
+        jLabel4.setForeground(new java.awt.Color(110, 196, 228));
         jLabel4.setText("Escolha a imagem que melhor representa como você está se sentindo.");
 
         lblmuitotriste.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/1.png"))); // NOI18N
@@ -119,7 +119,7 @@ public class TelaRegistroHumor extends javax.swing.JFrame {
         lblmuitofeliz.setIcon(new javax.swing.ImageIcon(getClass().getResource("/images/5.png"))); // NOI18N
 
         jLabel8.setFont(new java.awt.Font("sansserif", 1, 14)); // NOI18N
-        jLabel8.setForeground(new java.awt.Color(173, 219, 236));
+        jLabel8.setForeground(new java.awt.Color(110, 196, 228));
         jLabel8.setText("Quer contar um pouco sobre o seu dia?");
 
         descricaotxt.setColumns(20);
