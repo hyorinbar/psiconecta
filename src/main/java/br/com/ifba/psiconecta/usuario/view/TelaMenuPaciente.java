@@ -2,6 +2,7 @@ package br.com.ifba.psiconecta.usuario.view;
 
 import br.com.ifba.psiconecta.app.SessaoUsuario;
 import br.com.ifba.psiconecta.infrastructure.exception.NegocioException;
+import br.com.ifba.psiconecta.registrohumor.view.TelaRegistroHumor;
 import br.com.ifba.psiconecta.usuario.controller.PerfilIController;
 
 import java.awt.BorderLayout;
@@ -263,7 +264,17 @@ import org.springframework.stereotype.Component;
             funcionalidades.add(
                     criarCartao(
                             "Registrar humor",
-                            "Registre como foi seu dia."
+                            "Registre como foi seu dia.",
+                            () -> {
+
+                                TelaRegistroHumor tela
+                                = contexto.getBean(TelaRegistroHumor.class);
+
+                                tela.setLocationRelativeTo(null);
+                                tela.setVisible(true);
+
+                                dispose();
+                            }
                     )
             );
 
