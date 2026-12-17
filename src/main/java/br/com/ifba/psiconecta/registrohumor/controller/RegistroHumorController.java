@@ -1,9 +1,11 @@
+
 package br.com.ifba.psiconecta.registrohumor.controller;
 
 import br.com.ifba.psiconecta.registrohumor.entity.Humor;
 import br.com.ifba.psiconecta.registrohumor.entity.RegistroHumor;
 import br.com.ifba.psiconecta.registrohumor.service.RegistroHumorIService;
 import br.com.ifba.psiconecta.usuario.entity.Paciente;
+import br.com.ifba.psiconecta.usuario.entity.Psicologo;
 
 import java.util.List;
 
@@ -36,4 +38,16 @@ public class RegistroHumorController implements RegistroHumorIController {
     public List<RegistroHumor> listarPorPaciente(Paciente paciente) {
         return registroHumorService.listarPorPaciente(paciente);
     }
+
+    @Override
+    public List<RegistroHumor> listarPorPacienteVinculado(
+            Paciente paciente,
+            Psicologo psicologo) {
+
+        return registroHumorService.listarPorPacienteVinculado(
+                paciente,
+                psicologo
+        );
+    }
 }
+

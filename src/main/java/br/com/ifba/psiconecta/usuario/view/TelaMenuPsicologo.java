@@ -2,6 +2,7 @@ package br.com.ifba.psiconecta.usuario.view;
 
 import br.com.ifba.psiconecta.app.SessaoUsuario;
 import br.com.ifba.psiconecta.infrastructure.exception.NegocioException;
+import br.com.ifba.psiconecta.registrohumor.view.TelaAcompanhamentoPsicologo;
 import br.com.ifba.psiconecta.usuario.controller.PerfilIController;
 import br.com.ifba.psiconecta.vinculo.view.TelaVinculosPsicologo;
 
@@ -272,9 +273,7 @@ public class TelaMenuPsicologo extends JFrame {
                 criarCartao(
                         "Evolução dos pacientes",
                         "Acompanhe os registros emocionais.",
-                        () -> mostrarEmDesenvolvimento(
-                                "Evolução dos pacientes"
-                        )
+                        this::abrirAcompanhamento
                 )
         );
 
@@ -557,6 +556,27 @@ public class TelaMenuPsicologo extends JFrame {
         btnTrocar.setVisible(
                 sessao.getPaciente() != null
         );
+    }
+    
+    private void abrirAcompanhamento() {
+
+        if (sessao.getPsicologo() == null) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Não foi encontrado um perfil de psicólogo nesta sessão.",
+                    "Atenção",
+                    JOptionPane.WARNING_MESSAGE
+            );
+
+            return;
+        }
+
+        contexto.getBean(
+                TelaAcompanhamentoPsicologo.class
+        ).setVisible(true);
+
+        dispose();
     }
 
     private void criarPerfilPaciente() {
