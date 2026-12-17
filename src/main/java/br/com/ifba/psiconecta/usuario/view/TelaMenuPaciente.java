@@ -12,10 +12,8 @@ import java.awt.Graphics;
 import java.awt.Graphics2D;
 import java.awt.GridLayout;
 import java.awt.Image;
-import java.awt.RenderingHints;
 import java.awt.FlowLayout;
-import java.awt.event.MouseAdapter;
-import java.awt.event.MouseEvent;
+import java.awt.RenderingHints;
 
 import javax.swing.BorderFactory;
 import javax.swing.ImageIcon;
@@ -32,35 +30,38 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Component;
 
-@Component 
-@Lazy
+@ Component 
+
+    @Lazy
     public class TelaMenuPaciente extends JFrame {
 
-        // CORES
         private static final Color AZUL = new Color(38, 108, 159);
         private static final Color TURQUESA = new Color(51, 192, 199);
         private static final Color FUNDO = new Color(240, 250, 250);
         private static final Color BRANCO = Color.WHITE;
         private static final Color CINZA = new Color(100, 120, 130);
 
-        // FONTES
-        private static final Font TITULO = new Font("SansSerif", Font.BOLD, 25);
-        private static final Font SUBTITULO = new Font("SansSerif", Font.PLAIN, 14);
-        private static final Font FONTE_BOTAO = new Font("SansSerif", Font.BOLD, 14);
+        private static final Font TITULO
+                = new Font("SansSerif", Font.BOLD, 25);
 
-        // DEPENDÊNCIAS
+        private static final Font SUBTITULO
+                = new Font("SansSerif", Font.PLAIN, 14);
+
+        private static final Font FONTE_BOTAO
+                = new Font("SansSerif", Font.BOLD, 14);
+
         private final SessaoUsuario sessao;
         private final PerfilIController perfilController;
         private final ApplicationContext contexto;
 
-        // COMPONENTES
         private JLabel lblBoasVindas;
 
         private JButton btnCriarPsicologo;
         private JButton btnTrocar;
         private JButton btnSair;
 
-        public TelaMenuPaciente(SessaoUsuario sessao,
+        public TelaMenuPaciente(
+                SessaoUsuario sessao,
                 PerfilIController perfilController,
                 ApplicationContext contexto) {
 
@@ -73,15 +74,16 @@ import org.springframework.stereotype.Component;
             montarTela();
 
             setDefaultCloseOperation(EXIT_ON_CLOSE);
-            setSize(1070, 629);
-            setMinimumSize(new Dimension(900, 580));
+            setSize(1200, 700);
+            setMinimumSize(new Dimension(1100, 650));
             setLocationRelativeTo(null);
+            setResizable(true);
         }
 
-        // MONTAGEM DA TELA
         private void montarTela() {
 
             PainelFundo raiz = new PainelFundo();
+
             raiz.setLayout(new BorderLayout());
 
             raiz.add(criarCabecalho(), BorderLayout.NORTH);
@@ -90,17 +92,20 @@ import org.springframework.stereotype.Component;
             setContentPane(raiz);
         }
 
-        // CABEÇALHO
         private JPanel criarCabecalho() {
 
             JPanel cabecalho = new JPanel(new BorderLayout());
+
             cabecalho.setOpaque(false);
 
             cabecalho.setBorder(
                     BorderFactory.createEmptyBorder(15, 35, 10, 35)
             );
 
-            JPanel identidade = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 0));
+            JPanel identidade = new JPanel(
+                    new FlowLayout(FlowLayout.LEFT, 10, 0)
+            );
+
             identidade.setOpaque(false);
 
             JLabel logo = new JLabel();
@@ -109,19 +114,29 @@ import org.springframework.stereotype.Component;
                     = getClass().getResource("/images/logo1.png");
 
             if (caminhoLogo != null) {
+
                 ImageIcon imagem = new ImageIcon(caminhoLogo);
 
                 Image redimensionada = imagem.getImage()
-                        .getScaledInstance(55, 55, Image.SCALE_SMOOTH);
+                        .getScaledInstance(
+                                55,
+                                55,
+                                Image.SCALE_SMOOTH
+                        );
 
                 logo.setIcon(new ImageIcon(redimensionada));
             }
 
             JPanel textos = new JPanel();
+
             textos.setOpaque(false);
-            textos.setLayout(new BoxLayout(textos, BoxLayout.Y_AXIS));
+
+            textos.setLayout(
+                    new BoxLayout(textos, BoxLayout.Y_AXIS)
+            );
 
             JLabel nome = new JLabel("PsiConecta");
+
             nome.setFont(TITULO);
             nome.setForeground(BRANCO);
 
@@ -135,27 +150,42 @@ import org.springframework.stereotype.Component;
             return cabecalho;
         }
 
-        // CONTEÚDO CENTRAL
         private JPanel criarConteudo() {
 
-            JPanel central = new JPanel(new FlowLayout(
-                    FlowLayout.CENTER, 20, 5
-            ));
+            JPanel central = new JPanel(
+                    new FlowLayout(
+                            FlowLayout.CENTER,
+                            20,
+                            5
+                    )
+            );
 
             central.setOpaque(false);
 
             RoundedPanel cartao = new RoundedPanel(25, BRANCO);
 
-            cartao.setLayout(new BoxLayout(cartao, BoxLayout.Y_AXIS));
-
-            cartao.setBorder(
-                    BorderFactory.createEmptyBorder(25, 35, 25, 35)
+            cartao.setLayout(
+                    new BoxLayout(cartao, BoxLayout.Y_AXIS)
             );
 
-            cartao.setPreferredSize(new Dimension(730, 490));
+            cartao.setBorder(
+                    BorderFactory.createEmptyBorder(
+                            25,
+                            35,
+                            25,
+                            35
+                    )
+            );
 
-            // SAUDAÇÃO
-            lblBoasVindas = new JLabel("", SwingConstants.CENTER);
+            cartao.setPreferredSize(
+                    new Dimension(850, 510)
+            );
+
+            lblBoasVindas = new JLabel(
+                    "",
+                    SwingConstants.CENTER
+            );
+
             lblBoasVindas.setFont(TITULO);
             lblBoasVindas.setForeground(AZUL);
             lblBoasVindas.setAlignmentX(CENTER_ALIGNMENT);
@@ -174,60 +204,89 @@ import org.springframework.stereotype.Component;
 
             cartao.add(Box.createVerticalStrut(25));
 
-            // TÍTULO DAS FUNCIONALIDADES
-            JLabel tituloFuncoes = new JLabel("O que você deseja fazer?");
-            tituloFuncoes.setFont(new Font("SansSerif", Font.BOLD, 17));
+            JLabel tituloFuncoes = new JLabel(
+                    "O que você deseja fazer?"
+            );
+
+            tituloFuncoes.setFont(
+                    new Font("SansSerif", Font.BOLD, 17)
+            );
+
             tituloFuncoes.setForeground(AZUL);
             tituloFuncoes.setAlignmentX(CENTER_ALIGNMENT);
 
             cartao.add(tituloFuncoes);
             cartao.add(Box.createVerticalStrut(15));
 
-            // CARTÕES DAS FUNCIONALIDADES
-            JPanel funcionalidades = new JPanel(new GridLayout(2, 2, 15, 15));
+            JPanel funcionalidades = new JPanel(
+                    new GridLayout(2, 2, 20, 18)
+            );
+
             funcionalidades.setOpaque(false);
-            funcionalidades.setMaximumSize(new Dimension(650, 205));
 
-            funcionalidades.add(criarCartao(
-                    "Buscar psicólogos",
-                    "Encontre profissionais para você.",
-                    () -> {
-                        contexto.getBean(
-                                br.com.ifba.psiconecta.vinculo.view.TelaBuscarPsicologos.class
-                        ).setVisible(true);
-                        dispose();
-                    }
-            ));
+            funcionalidades.setMaximumSize(
+                    new Dimension(780, 230)
+            );
 
-            funcionalidades.add(criarCartao(
-                    "Meus vínculos",
-                    "Acompanhe seus profissionais.",
-                    () -> {
-                        contexto.getBean(
-                                br.com.ifba.psiconecta.vinculo.view.TelaMeusVinculosPaciente.class
-                        ).setVisible(true);
-                        dispose();
-                    }
-            ));
+            funcionalidades.setAlignmentX(CENTER_ALIGNMENT);
 
-            funcionalidades.add(criarCartao(
-                    "Registrar humor",
-                    "Registre como foi seu dia."
-            ));
+            funcionalidades.add(
+                    criarCartao(
+                            "Buscar psicólogos",
+                            "Encontre profissionais para você.",
+                            () -> {
 
-            funcionalidades.add(criarCartao(
-                    "Meus registros",
-                    "Consulte seu histórico privado."
-            ));
+                                contexto.getBean(
+                                        br.com.ifba.psiconecta.vinculo.view.TelaBuscarPsicologos.class
+                                ).setVisible(true);
+
+                                dispose();
+                            }
+                    )
+            );
+
+            funcionalidades.add(
+                    criarCartao(
+                            "Meus vínculos",
+                            "Acompanhe seus profissionais.",
+                            () -> {
+
+                                contexto.getBean(
+                                        br.com.ifba.psiconecta.vinculo.view.TelaMeusVinculosPaciente.class
+                                ).setVisible(true);
+
+                                dispose();
+                            }
+                    )
+            );
+
+            funcionalidades.add(
+                    criarCartao(
+                            "Registrar humor",
+                            "Registre como foi seu dia."
+                    )
+            );
+
+            funcionalidades.add(
+                    criarCartao(
+                            "Meus registros",
+                            "Consulte seu histórico privado."
+                    )
+            );
 
             cartao.add(funcionalidades);
 
             cartao.add(Box.createVerticalStrut(20));
 
-            // BOTÕES DE PERFIL
-            JPanel painelPerfil = new JPanel(new GridLayout(1, 1));
+            JPanel painelPerfil = new JPanel(
+                    new GridLayout(1, 2, 10, 0)
+            );
+
             painelPerfil.setOpaque(false);
-            painelPerfil.setMaximumSize(new Dimension(650, 42));
+
+            painelPerfil.setMaximumSize(
+                    new Dimension(780, 42)
+            );
 
             btnCriarPsicologo = criarBotao(
                     "Criar perfil de psicólogo (CRP)"
@@ -242,7 +301,11 @@ import org.springframework.stereotype.Component;
             );
 
             btnTrocar.addActionListener(e -> {
-                contexto.getBean(TelaMenuPsicologo.class).setVisible(true);
+
+                contexto.getBean(
+                        TelaMenuPsicologo.class
+                ).setVisible(true);
+
                 dispose();
             });
 
@@ -253,7 +316,6 @@ import org.springframework.stereotype.Component;
 
             cartao.add(Box.createVerticalStrut(10));
 
-            // BOTÃO SAIR
             btnSair = new JButton("Sair da conta");
 
             btnSair.setFont(SUBTITULO);
@@ -263,13 +325,21 @@ import org.springframework.stereotype.Component;
             btnSair.setFocusPainted(false);
             btnSair.setContentAreaFilled(false);
             btnSair.setAlignmentX(CENTER_ALIGNMENT);
-            btnSair.setCursor(new java.awt.Cursor(
-                    java.awt.Cursor.HAND_CURSOR
-            ));
+
+            btnSair.setCursor(
+                    new java.awt.Cursor(
+                            java.awt.Cursor.HAND_CURSOR
+                    )
+            );
 
             btnSair.addActionListener(e -> {
+
                 sessao.limpar();
-                contexto.getBean(TelaLogin.class).setVisible(true);
+
+                contexto.getBean(
+                        TelaLogin.class
+                ).setVisible(true);
+
                 dispose();
             });
 
@@ -280,72 +350,122 @@ import org.springframework.stereotype.Component;
             return central;
         }
 
-        // CARTÕES DAS FUNCIONALIDADES
-        private JPanel criarCartao(String titulo, String descricao) {
-                return criarCartao(titulo, descricao, null);
+        private JPanel criarCartao(
+                String titulo,
+                String descricao) {
+
+            return criarCartao(titulo, descricao, null);
+        }
+
+        private JPanel criarCartao(
+                String titulo,
+                String descricao,
+                Runnable acao) {
+
+            RoundedPanel cartao = new RoundedPanel(18, FUNDO);
+
+            cartao.setLayout(
+                    new BorderLayout(12, 5)
+            );
+
+            cartao.setBorder(
+                    BorderFactory.createEmptyBorder(
+                            15,
+                            18,
+                            15,
+                            18
+                    )
+            );
+
+            JPanel painelTexto = new JPanel();
+
+            painelTexto.setOpaque(false);
+
+            painelTexto.setLayout(
+                    new BoxLayout(
+                            painelTexto,
+                            BoxLayout.Y_AXIS
+                    )
+            );
+
+            JLabel nome = new JLabel(titulo);
+
+            nome.setFont(FONTE_BOTAO);
+            nome.setForeground(AZUL);
+
+            JLabel texto = new JLabel(
+                    "<html><body style='width:190px'>"
+                    + descricao
+                    + "</body></html>"
+            );
+
+            texto.setFont(SUBTITULO);
+            texto.setForeground(CINZA);
+
+            painelTexto.add(nome);
+            painelTexto.add(Box.createVerticalStrut(8));
+            painelTexto.add(texto);
+
+            JButton btnAcessar = new JButton(
+                    acao == null ? "Em breve" : "Acessar"
+            );
+
+            btnAcessar.setFont(
+                    new Font("SansSerif", Font.BOLD, 11)
+            );
+
+            btnAcessar.setForeground(BRANCO);
+
+            btnAcessar.setBackground(
+                    acao == null
+                            ? new Color(190, 205, 210)
+                            : TURQUESA
+            );
+
+            btnAcessar.setFocusPainted(false);
+            btnAcessar.setBorderPainted(false);
+            btnAcessar.setOpaque(true);
+
+            btnAcessar.setPreferredSize(
+                    new Dimension(90, 30)
+            );
+
+            btnAcessar.setMinimumSize(
+                    new Dimension(90, 30)
+            );
+
+            btnAcessar.setMaximumSize(
+                    new Dimension(90, 30)
+            );
+
+            btnAcessar.setEnabled(acao != null);
+
+            if (acao != null) {
+
+                btnAcessar.setCursor(
+                        new java.awt.Cursor(
+                                java.awt.Cursor.HAND_CURSOR
+                        )
+                );
+
+                btnAcessar.addActionListener(
+                        e -> acao.run()
+                );
             }
 
-            private JPanel criarCartao(
-                    String titulo,
-                    String descricao,
-                    Runnable acao) {
+            cartao.add(
+                    painelTexto,
+                    BorderLayout.CENTER
+            );
 
-                RoundedPanel cartao = new RoundedPanel(18, FUNDO);
+            cartao.add(
+                    btnAcessar,
+                    BorderLayout.EAST
+            );
 
-                cartao.setLayout(new BoxLayout(cartao, BoxLayout.Y_AXIS));
+            return cartao;
+        }
 
-                cartao.setBorder(
-                        BorderFactory.createEmptyBorder(15, 18, 15, 18)
-                );
-
-                JLabel nome = new JLabel(titulo);
-                nome.setFont(FONTE_BOTAO);
-                nome.setForeground(AZUL);
-
-                JLabel texto = new JLabel(
-                        "<html><body style='width:230px'>"
-                        + descricao + "</body></html>"
-                );
-
-                texto.setFont(SUBTITULO);
-                texto.setForeground(CINZA);
-
-                JLabel status = new JLabel(
-                        acao == null ? "Em breve" : "Acessar"
-                );
-
-                status.setFont(new Font("SansSerif", Font.BOLD, 11));
-                status.setForeground(TURQUESA);
-
-                cartao.add(nome);
-                cartao.add(Box.createVerticalStrut(8));
-                cartao.add(texto);
-                cartao.add(Box.createVerticalGlue());
-                cartao.add(status);
-
-                if (acao != null) {
-
-                    cartao.setCursor(new java.awt.Cursor(
-                            java.awt.Cursor.HAND_CURSOR
-                    ));
-
-                    MouseAdapter clique = new MouseAdapter() {
-                        @Override
-                        public void mouseClicked(MouseEvent e) {
-                            acao.run();
-                        }
-                    };
-
-                    cartao.addMouseListener(clique);
-                    nome.addMouseListener(clique);
-                    texto.addMouseListener(clique);
-                    status.addMouseListener(clique);
-                }
-
-                return cartao;
-            }
-
-        // BOTÃO PERSONALIZADO
         private JButton criarBotao(String texto) {
 
             JButton botao = new JButton(texto);
@@ -358,18 +478,19 @@ import org.springframework.stereotype.Component;
             botao.setBorderPainted(false);
             botao.setOpaque(true);
 
-            botao.setCursor(new java.awt.Cursor(
-                    java.awt.Cursor.HAND_CURSOR
-            ));
+            botao.setCursor(
+                    new java.awt.Cursor(
+                            java.awt.Cursor.HAND_CURSOR
+                    )
+            );
 
             return botao;
         }
 
-        // ATUALIZAÇÃO DA TELA
         @Override
         public void setVisible(boolean visivel) {
 
-            if (visivel) {
+            if (visivel && lblBoasVindas != null) {
                 atualizar();
             }
 
@@ -391,7 +512,6 @@ import org.springframework.stereotype.Component;
             );
         }
 
-        // CRIAÇÃO DO PERFIL DE PSICÓLOGO
         private void criarPerfilPsicologo() {
 
             try {
@@ -408,7 +528,8 @@ import org.springframework.stereotype.Component;
                 }
 
                 perfilController.adicionarPerfilPsicologo(
-                        sessao.getUsuario(), crp
+                        sessao.getUsuario(),
+                        crp
                 );
 
                 sessao.setPsicologo(
@@ -435,15 +556,16 @@ import org.springframework.stereotype.Component;
             }
         }
 
-        // PAINEL COM CANTOS ARREDONDADOS
         private static class RoundedPanel extends JPanel {
 
             private final int raio;
             private final Color cor;
 
             public RoundedPanel(int raio, Color cor) {
+
                 this.raio = raio;
                 this.cor = cor;
+
                 setOpaque(false);
             }
 
@@ -460,9 +582,12 @@ import org.springframework.stereotype.Component;
                 g2.setColor(cor);
 
                 g2.fillRoundRect(
-                        0, 0,
-                        getWidth(), getHeight(),
-                        raio, raio
+                        0,
+                        0,
+                        getWidth(),
+                        getHeight(),
+                        raio,
+                        raio
                 );
 
                 g2.dispose();
@@ -471,7 +596,6 @@ import org.springframework.stereotype.Component;
             }
         }
 
-        // PAINEL DE FUNDO COM A IMAGEM BG
         private class PainelFundo extends JPanel {
 
             private final Image imagem;
@@ -497,17 +621,22 @@ import org.springframework.stereotype.Component;
 
                     g.drawImage(
                             imagem,
-                            0, 0,
-                            getWidth(), getHeight(),
+                            0,
+                            0,
+                            getWidth(),
+                            getHeight(),
                             this
                     );
 
                 } else {
 
                     g.setColor(FUNDO);
+
                     g.fillRect(
-                            0, 0,
-                            getWidth(), getHeight()
+                            0,
+                            0,
+                            getWidth(),
+                            getHeight()
                     );
                 }
             }
