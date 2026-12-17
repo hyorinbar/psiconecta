@@ -505,7 +505,7 @@ public class TelaMenuPsicologo extends JFrame {
     private void abrirMinhaConta() {
 
         contexto.getBean(
-                TelaMinhaConta3.class
+                TelaMinhaConta.class
         ).abrir(TelaMenuPsicologo.class);
 
         dispose();
