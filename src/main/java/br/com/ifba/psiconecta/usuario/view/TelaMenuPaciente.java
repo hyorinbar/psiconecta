@@ -381,7 +381,7 @@ import org.springframework.stereotype.Component;
             btnConta.addActionListener(e -> {
 
                 contexto.getBean(
-                        TelaMinhaConta.class
+                        TelaMinhaConta3.class
                 ).abrir(TelaMenuPaciente.class);
 
                 dispose();
