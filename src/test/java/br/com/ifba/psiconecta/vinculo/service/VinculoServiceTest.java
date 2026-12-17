@@ -46,6 +46,19 @@ class VinculoServiceTest {
         }
 
         @Override
+        public boolean existsByPsicologoAndStatus(Psicologo ps, StatusVinculo s) {
+            return false;
+        }
+
+        @Override
+        public void deleteByPaciente(Paciente p) {
+        }
+
+        @Override
+        public void deleteByPsicologo(Psicologo ps) {
+        }
+
+        @Override
         public boolean existsByPacienteAndStatus(Paciente p, StatusVinculo s) {
             return banco.stream().anyMatch(v -> v.getPaciente().getId().equals(p.getId()) && v.getStatus() == s);
         }
@@ -71,6 +84,11 @@ class VinculoServiceTest {
         public Psicologo save(Psicologo p) {
             banco.add(p);
             return p;
+        }
+
+        @Override
+        public void delete(Psicologo p) {
+            banco.remove(p);
         }
 
         @Override

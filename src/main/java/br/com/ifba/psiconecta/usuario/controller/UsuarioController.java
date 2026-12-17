@@ -15,4 +15,14 @@ public class UsuarioController implements UsuarioIController {
     public Usuario autenticar(String login, String senha) {
         return service.autenticar(login, senha);
     }
+
+    @Override
+    public Usuario atualizar(Usuario dados) {
+        return service.atualizar(dados);
+    }
+
+    @Override
+    public void alterarSenha(Long id, String senhaAtual, String novaSenha) {
+        service.alterarSenha(id, senhaAtual, novaSenha);
+    }
 }

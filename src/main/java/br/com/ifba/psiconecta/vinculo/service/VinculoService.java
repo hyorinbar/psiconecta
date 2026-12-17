@@ -11,8 +11,11 @@ import java.time.LocalDateTime;
 import java.util.Comparator;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class VinculoService implements VinculoIService {
@@ -21,6 +24,7 @@ public class VinculoService implements VinculoIService {
     private final PsicologoIDao psicologoDao;
 
     @Override
+    @Transactional(readOnly = true)
     public List<Psicologo> buscarPsicologos(String nome) {
         String termo = (nome == null) ? "" : nome.trim();
         if (termo.length() < 2) {
@@ -30,6 +34,7 @@ public class VinculoService implements VinculoIService {
     }
 
     @Override
+    @Transactional
     public Vinculo solicitar(Paciente paciente, Psicologo psicologo) {
         if (paciente == null || psicologo == null) {
             throw new NegocioException("Selecione um psicólogo.");
@@ -50,10 +55,13 @@ public class VinculoService implements VinculoIService {
         vinculo.setPsicologo(psicologo);
         vinculo.setStatus(StatusVinculo.PENDENTE);
         vinculo.setDataSolicitacao(LocalDateTime.now());
-        return dao.save(vinculo);
+        Vinculo salvo = dao.save(vinculo);
+        log.info("Vínculo {} solicitado (paciente {}, psicólogo {})", salvo.getId(), paciente.getId(), psicologo.getId());
+        return salvo;
     }
 
     @Override
+    @Transactional
     public Vinculo aceitar(Long vinculoId, Psicologo psicologo) {
         Vinculo vinculo = carregarDoPsicologo(vinculoId, psicologo);
         exigirStatus(vinculo, StatusVinculo.PENDENTE, "Esta solicitação não está mais pendente.");
@@ -62,37 +70,45 @@ public class VinculoService implements VinculoIService {
         }
         vinculo.setStatus(StatusVinculo.ATIVO);
         vinculo.setDataResposta(LocalDateTime.now());
+        log.info("Vínculo {} aceito", vinculoId);
         return dao.save(vinculo);
     }
 
     @Override
+    @Transactional
     public Vinculo recusar(Long vinculoId, Psicologo psicologo) {
         Vinculo vinculo = carregarDoPsicologo(vinculoId, psicologo);
         exigirStatus(vinculo, StatusVinculo.PENDENTE, "Esta solicitação não está mais pendente.");
         vinculo.setStatus(StatusVinculo.RECUSADO);
         vinculo.setDataResposta(LocalDateTime.now());
+        log.info("Vínculo {} recusado", vinculoId);
         return dao.save(vinculo);
     }
 
     @Override
+    @Transactional
     public Vinculo encerrar(Long vinculoId, Psicologo psicologo) {
         Vinculo vinculo = carregarDoPsicologo(vinculoId, psicologo);
         exigirStatus(vinculo, StatusVinculo.ATIVO, "Só é possível encerrar um vínculo ativo.");
         vinculo.setStatus(StatusVinculo.ENCERRADO);
+        log.info("Vínculo {} encerrado", vinculoId);
         return dao.save(vinculo);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Vinculo> listarDoPaciente(Paciente paciente) {
         return dao.findByPacienteOrderByDataSolicitacaoDesc(paciente);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<Vinculo> listarDoPsicologo(Psicologo psicologo) {
         return dao.findByPsicologoOrderByDataSolicitacaoDesc(psicologo);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public boolean existeVinculoAtivo(Paciente paciente, Psicologo psicologo) {
         return dao.existsByPacienteAndPsicologoAndStatus(paciente, psicologo, StatusVinculo.ATIVO);
     }
@@ -102,6 +118,7 @@ public class VinculoService implements VinculoIService {
         Vinculo vinculo = dao.findById(vinculoId)
                 .orElseThrow(() -> new NegocioException("Vínculo não encontrado."));
         if (psicologo == null || !vinculo.getPsicologo().getId().equals(psicologo.getId())) {
+            log.warn("Acesso negado ao vínculo {}", vinculoId);
             throw new NegocioException("Você não tem permissão para gerenciar este vínculo.");
         }
         return vinculo;

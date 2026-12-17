@@ -17,6 +17,12 @@ public interface VinculoIDao {
 
     boolean existsByPacienteAndStatus(Paciente paciente, StatusVinculo status);
 
+    boolean existsByPsicologoAndStatus(Psicologo psicologo, StatusVinculo status);
+
+    void deleteByPaciente(Paciente paciente);
+
+    void deleteByPsicologo(Psicologo psicologo);
+
     List<Vinculo> findByPacienteOrderByDataSolicitacaoDesc(Paciente paciente);
 
     List<Vinculo> findByPsicologoOrderByDataSolicitacaoDesc(Psicologo psicologo);

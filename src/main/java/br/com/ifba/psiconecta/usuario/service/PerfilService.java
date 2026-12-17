@@ -7,8 +7,11 @@ import br.com.ifba.psiconecta.usuario.entity.Paciente;
 import br.com.ifba.psiconecta.usuario.entity.Psicologo;
 import br.com.ifba.psiconecta.usuario.entity.Usuario;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class PerfilService implements PerfilIService {
@@ -18,12 +21,14 @@ public class PerfilService implements PerfilIService {
     private final PsicologoIDao psicologoDao;
 
     @Override
+    @Transactional
     public Paciente cadastrarPaciente(Usuario novoUsuario) {
         Usuario salvo = usuarioService.cadastrar(novoUsuario);
         return criarPaciente(salvo);
     }
 
     @Override
+    @Transactional
     public Psicologo cadastrarPsicologo(Usuario novoUsuario, String crp) {
         // o CRP é conferido ANTES de gravar a conta, para não deixar conta sem perfil
         String crpValido = validarCrp(crp);
@@ -32,6 +37,7 @@ public class PerfilService implements PerfilIService {
     }
 
     @Override
+    @Transactional
     public Paciente adicionarPerfilPaciente(Usuario usuario) {
         if (pacienteDao.findByUsuario(usuario) != null) {
             throw new NegocioException("Você já possui perfil de paciente.");
@@ -40,6 +46,7 @@ public class PerfilService implements PerfilIService {
     }
 
     @Override
+    @Transactional
     public Psicologo adicionarPerfilPsicologo(Usuario usuario, String crp) {
         if (psicologoDao.findByUsuario(usuario) != null) {
             throw new NegocioException("Você já possui perfil de psicólogo.");
@@ -60,14 +67,18 @@ public class PerfilService implements PerfilIService {
     private Paciente criarPaciente(Usuario usuario) {
         Paciente paciente = new Paciente();
         paciente.setUsuario(usuario);
-        return pacienteDao.save(paciente);
+        Paciente salvo = pacienteDao.save(paciente);
+        log.info("Perfil de paciente criado (id {})", salvo.getId());
+        return salvo;
     }
 
     private Psicologo criarPsicologo(Usuario usuario, String crp) {
         Psicologo psicologo = new Psicologo();
         psicologo.setUsuario(usuario);
         psicologo.setCrp(crp);
-        return psicologoDao.save(psicologo);
+        Psicologo salvo = psicologoDao.save(psicologo);
+        log.info("Perfil de psicólogo criado (id {})", salvo.getId());
+        return salvo;
     }
 
     private String validarCrp(String crp) {

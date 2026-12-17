@@ -7,5 +7,7 @@ public interface PacienteIDao {
 
     Paciente save(Paciente paciente);
 
+    void delete(Paciente paciente);
+
     Paciente findByUsuario(Usuario usuario);
 }

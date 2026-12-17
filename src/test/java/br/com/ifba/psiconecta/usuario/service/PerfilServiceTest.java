@@ -29,6 +29,11 @@ class PerfilServiceTest {
         }
 
         @Override
+        public void delete(Paciente p) {
+            banco.remove(p);
+        }
+
+        @Override
         public Paciente findByUsuario(Usuario u) {
             return banco.stream().filter(p -> p.getUsuario() == u).findFirst().orElse(null);
         }
@@ -42,6 +47,11 @@ class PerfilServiceTest {
         public Psicologo save(Psicologo p) {
             banco.add(p);
             return p;
+        }
+
+        @Override
+        public void delete(Psicologo p) {
+            banco.remove(p);
         }
 
         @Override
@@ -71,6 +81,20 @@ class PerfilServiceTest {
         @Override
         public Usuario autenticar(String login, String senha) {
             return null;
+        }
+
+        @Override
+        public Usuario buscarPorId(Long id) {
+            return null;
+        }
+
+        @Override
+        public Usuario atualizar(Usuario dados) {
+            return dados;
+        }
+
+        @Override
+        public void alterarSenha(Long id, String senhaAtual, String novaSenha) {
         }
     };
 

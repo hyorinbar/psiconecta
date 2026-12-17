@@ -8,6 +8,8 @@ public interface PsicologoIDao {
 
     Psicologo save(Psicologo psicologo);
 
+    void delete(Psicologo psicologo);
+
     Psicologo findByUsuario(Usuario usuario);
 
     boolean existsByCrp(String crp);

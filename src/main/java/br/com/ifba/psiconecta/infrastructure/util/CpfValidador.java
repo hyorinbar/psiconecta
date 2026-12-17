@@ -9,6 +9,15 @@ public final class CpfValidador {
         return cpf == null ? "" : cpf.replaceAll("\\D", "");
     }
 
+    /** Esconde o início e o fim do CPF para exibição: ***.456.789-** */
+    public static String mascarar(String cpf) {
+        String d = somenteDigitos(cpf);
+        if (d.length() != 11) {
+            return "***.***.***-**";
+        }
+        return "***." + d.substring(3, 6) + "." + d.substring(6, 9) + "-**";
+    }
+
     public static boolean valido(String cpf) {
         String d = somenteDigitos(cpf);
         if (d.length() != 11 || d.chars().distinct().count() == 1) {
