@@ -48,6 +48,10 @@ public class TelaMeusRegistros extends JFrame {
 
         registrosScroll.setViewportView(registrospanel);
         registrosScroll.getVerticalScrollBar().setUnitIncrement(16);
+        
+        registrosScroll.setVerticalScrollBarPolicy(
+                JScrollPane.VERTICAL_SCROLLBAR_ALWAYS
+        );
     }
 
 
@@ -57,13 +61,23 @@ public class TelaMeusRegistros extends JFrame {
         if (sessao.getPaciente() == null) {
             adicionarMensagem("Nenhum paciente conectado.");
         } else {
-            List<RegistroHumor> registros =
-                    controller.listarPorPaciente(sessao.getPaciente());
 
-            if (registros == null || registros.isEmpty()) {
+            List<RegistroHumor> registros
+                    = controller.listarPorPaciente(sessao.getPaciente());
+
+            System.out.println("Paciente ID: "
+                    + sessao.getPaciente().getId());
+
+            System.out.println("Quantidade de registros encontrados: "
+                    + registros.size());
+
+            if (registros.isEmpty()) {
                 adicionarMensagem("Você ainda não possui registros de humor.");
             } else {
                 for (RegistroHumor registro : registros) {
+
+                    System.out.println("Registro ID: " + registro.getId());
+
                     registrospanel.add(criarCartaoRegistro(registro));
                     registrospanel.add(Box.createVerticalStrut(12));
                 }
@@ -85,7 +99,7 @@ public class TelaMeusRegistros extends JFrame {
         ));
 
         cartao.setAlignmentX(0.0f);
-        cartao.setMaximumSize(new Dimension(Integer.MAX_VALUE, 140));
+        cartao.setMaximumSize(new Dimension(Integer.MAX_VALUE, 160));
 
         JLabel lblHumor = new JLabel(formatarHumor(registro.getHumor()));
         lblHumor.setFont(new Font("SansSerif", Font.BOLD, 17));
@@ -198,7 +212,7 @@ public class TelaMeusRegistros extends JFrame {
         }
     }
         
-            private void excluirRegistro(RegistroHumor registro) {
+    private void excluirRegistro(RegistroHumor registro) {
 
         int opcao = JOptionPane.showConfirmDialog(
                 this,
