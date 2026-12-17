@@ -13,6 +13,7 @@ import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Component;
 import org.springframework.context.annotation.Lazy;
 import br.com.ifba.psiconecta.app.SessaoUsuario;
+import br.com.ifba.psiconecta.usuario.view.TelaMenuPaciente;
 
 @Component
 @Lazy
@@ -266,6 +267,12 @@ public class TelaRegistroHumor extends javax.swing.JFrame {
 
     private void voltarbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_voltarbtnActionPerformed
         dispose();
+
+        TelaMenuPaciente tela
+                = contexto.getBean(TelaMenuPaciente.class);
+
+        tela.setLocationRelativeTo(null);
+        tela.setVisible(true);
     }//GEN-LAST:event_voltarbtnActionPerformed
 
 
