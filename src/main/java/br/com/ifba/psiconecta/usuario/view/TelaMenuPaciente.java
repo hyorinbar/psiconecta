@@ -2,6 +2,7 @@ package br.com.ifba.psiconecta.usuario.view;
 
 import br.com.ifba.psiconecta.app.SessaoUsuario;
 import br.com.ifba.psiconecta.infrastructure.exception.NegocioException;
+import br.com.ifba.psiconecta.registrohumor.view.TelaMeusRegistros;
 import br.com.ifba.psiconecta.registrohumor.view.TelaRegistroHumor;
 import br.com.ifba.psiconecta.usuario.controller.PerfilIController;
 
@@ -281,7 +282,15 @@ import org.springframework.stereotype.Component;
             funcionalidades.add(
                     criarCartao(
                             "Meus registros",
-                            "Consulte seu histórico privado."
+                            "Consulte seu histórico privado.",
+                            () -> {
+                                TelaMeusRegistros tela =
+                                        contexto.getBean(TelaMeusRegistros.class);
+
+                                tela.setLocationRelativeTo(null);
+                                tela.setVisible(true);
+                                dispose();
+                            }
                     )
             );
 
