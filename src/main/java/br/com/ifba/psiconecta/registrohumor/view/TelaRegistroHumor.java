@@ -12,6 +12,7 @@ import java.util.Map;
 import org.springframework.context.ApplicationContext;
 import org.springframework.stereotype.Component;
 import org.springframework.context.annotation.Lazy;
+import br.com.ifba.psiconecta.app.SessaoUsuario;
 
 @Component
 @Lazy
@@ -22,11 +23,14 @@ public class TelaRegistroHumor extends javax.swing.JFrame {
 
     private final RegistroHumorIController controller;
     private final ApplicationContext contexto;
+    private final SessaoUsuario sessao;
 
     public TelaRegistroHumor(
+            SessaoUsuario sessao,
             RegistroHumorIController controller,
             ApplicationContext contexto) {
 
+        this.sessao = sessao;
         this.controller = controller;
         this.contexto = contexto;
 
@@ -215,10 +219,49 @@ public class TelaRegistroHumor extends javax.swing.JFrame {
             return;
         }
 
-        JOptionPane.showMessageDialog(
-                this,
-                "A seleção do humor está funcionando! Vamos conectar o salvamento ao paciente na próxima etapa."
-        );
+        if (sessao.getPaciente() == null) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Não foi possível identificar o paciente logado.",
+                    "Erro",
+                    JOptionPane.ERROR_MESSAGE
+            );
+            return;
+        }
+
+        try {
+
+            controller.registrar(
+                    sessao.getPaciente(),
+                    humorSelecionado,
+                    descricaotxt.getText()
+            );
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Registro de humor salvo com sucesso!",
+                    "Sucesso",
+                    JOptionPane.INFORMATION_MESSAGE
+            );
+
+            humorSelecionado = null;
+            descricaotxt.setText("");
+
+            for (JLabel label : opcoesHumor.keySet()) {
+                label.setBorder(
+                        BorderFactory.createEmptyBorder(5, 5, 5, 5)
+                );
+            }
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Erro ao salvar registro: " + e.getMessage(),
+                    "Erro",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
     }//GEN-LAST:event_salvarregistrobtnActionPerformed
 
     private void voltarbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_voltarbtnActionPerformed
