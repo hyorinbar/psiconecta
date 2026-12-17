@@ -124,8 +124,115 @@ public class TelaMeusRegistros extends JFrame {
         conteudo.add(lblData, BorderLayout.SOUTH);
 
         cartao.add(conteudo, BorderLayout.CENTER);
+        
+        JPanel botoes = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        botoes.setBackground(new Color(240, 248, 252));
+
+        JButton editarbtn = new JButton("Editar");
+        JButton excluirbtn = new JButton("Excluir");
+
+        editarbtn.addActionListener(e -> editarRegistro(registro));
+        excluirbtn.addActionListener(e -> excluirRegistro(registro));
+
+        botoes.add(editarbtn);
+        botoes.add(excluirbtn);
+
+        cartao.add(botoes, BorderLayout.SOUTH);
+
 
         return cartao;
+    }
+    
+        private void editarRegistro(RegistroHumor registro) {
+
+        JComboBox<Humor> humorBox = new JComboBox<>(Humor.values());
+        humorBox.setSelectedItem(registro.getHumor());
+
+        JTextArea descricaoArea = new JTextArea(
+                registro.getDescricao(), 5, 25
+        );
+        descricaoArea.setLineWrap(true);
+        descricaoArea.setWrapStyleWord(true);
+
+        JScrollPane scroll = new JScrollPane(descricaoArea);
+
+        Object[] campos = {
+            "Selecione o humor:", humorBox,
+            "Descrição:", scroll
+        };
+
+        int opcao = JOptionPane.showConfirmDialog(
+                this,
+                campos,
+                "Editar registro",
+                JOptionPane.OK_CANCEL_OPTION,
+                JOptionPane.PLAIN_MESSAGE
+        );
+
+        if (opcao != JOptionPane.OK_OPTION) {
+            return;
+        }
+
+        try {
+            controller.atualizar(
+                    registro.getId(),
+                    sessao.getPaciente(),
+                    (Humor) humorBox.getSelectedItem(),
+                    descricaoArea.getText()
+            );
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Registro atualizado com sucesso!"
+            );
+
+            carregarRegistros();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Erro ao atualizar registro: " + e.getMessage(),
+                    "Erro",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
+    }
+        
+            private void excluirRegistro(RegistroHumor registro) {
+
+        int opcao = JOptionPane.showConfirmDialog(
+                this,
+                "Deseja realmente excluir este registro?",
+                "Confirmar exclusão",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.WARNING_MESSAGE
+        );
+
+        if (opcao != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+            controller.excluir(
+                    registro.getId(),
+                    sessao.getPaciente()
+            );
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Registro excluído com sucesso!"
+            );
+
+            carregarRegistros();
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Erro ao excluir registro: " + e.getMessage(),
+                    "Erro",
+                    JOptionPane.ERROR_MESSAGE
+            );
+        }
     }
 
     private String formatarHumor(Humor humor) {
